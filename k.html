@@ -1041,16 +1041,17 @@ new MutationObserver(()=>{if(!S||!can('fin')||NAV.querySelector('[data-g=passboo
 </script>
 <style>
 /* ===== colourful icon-grid nav for module users ===== */
-#nav.iconnav{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;justify-content:center;justify-items:stretch;padding:6px}
+#nav.iconnav{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;justify-content:center;justify-items:stretch;padding:10px}
 #nav.iconnav h6{display:none}
-#nav.iconnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:16px 8px;min-height:84px;border-radius:16px;font-weight:700;font-size:13px;line-height:1.25;margin:0;border:1px solid transparent;transition:transform .15s}
-#nav.iconnav a:active{transform:scale(.97)}
-#nav.iconnav a.ic-fin{background:linear-gradient(135deg,#eef4ff,#dde9ff);color:#1d4ed8;border-color:#c7d9ff}
-#nav.iconnav a.ic-gold{background:linear-gradient(135deg,#fff8e1,#ffecb3);color:#92650a;border-color:#f3dd97}
-#nav.iconnav a.ic-fd{background:linear-gradient(135deg,#e8fff3,#c8f7df);color:#047857;border-color:#aee9c9}
-#nav.iconnav a.ic-sys{background:linear-gradient(135deg,#f3e8ff,#e4d1ff);color:#6d28d9;border-color:#dcc3fb}
-#nav.iconnav a.ic-mgmt{background:linear-gradient(135deg,#ffeaea,#ffd6d6);color:#b91c1c;border-color:#ffc2c2}
-body[data-theme] #nav.iconnav a{filter:none}
+#nav.iconnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:22px 10px 16px;min-height:120px;border-radius:20px;font-weight:700;font-size:13.5px;line-height:1.3;margin:0;background:var(--c);color:var(--tx);box-shadow:0 2px 10px rgba(0,0,0,.08);border:1px solid var(--b);border-bottom-width:4px;transition:transform .15s}
+#nav.iconnav a:active{transform:scale(.96)}
+#nav.iconnav a .badge{width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff;box-shadow:0 3px 8px rgba(0,0,0,.18)}
+#nav.iconnav a .lbl{max-width:100%}
+#nav.iconnav a.ic-fin{border-bottom-color:#2563eb}#nav.iconnav a.ic-fin .badge{background:#2563eb}
+#nav.iconnav a.ic-gold{border-bottom-color:#d97706}#nav.iconnav a.ic-gold .badge{background:#d97706}
+#nav.iconnav a.ic-fd{border-bottom-color:#059669}#nav.iconnav a.ic-fd .badge{background:#059669}
+#nav.iconnav a.ic-sys{border-bottom-color:#7c3aed}#nav.iconnav a.ic-sys .badge{background:#7c3aed}
+#nav.iconnav a.ic-mgmt{border-bottom-color:#dc2626}#nav.iconnav a.ic-mgmt .badge{background:#dc2626}
 #nav.iconnav a.on{outline:3px solid var(--a);outline-offset:-3px}
 </style>
 <script>
@@ -1061,7 +1062,9 @@ enter=async function(){finModDone=false;await enterBase();if(S.user.role==='Admi
  NAV.classList.add('iconnav');
  const dash=NAV.querySelector('[data-g=dash]');if(dash)dash.remove();
  NAV.querySelectorAll('a').forEach(a=>{const g=a.dataset.g,cls=g&&g.split('.')[0];
-  a.classList.add(['fin','gold','fd'].includes(cls)?'ic-'+cls:(['term','exp'].includes(g)?'ic-mgmt':'ic-sys'))});
+  a.classList.add(['fin','gold','fd'].includes(cls)?'ic-'+cls:(['term','exp'].includes(g)?'ic-mgmt':'ic-sys'));
+  if(a.querySelector('.badge'))return;const txt=a.textContent.trim(),m=txt.match(/^(\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*)\s*/u),ic=m?m[1]:'📋',lbl=m?txt.slice(m[0].length):txt;
+  a.innerHTML=`<span class="badge">${ic}</span><span class="lbl">${esc(lbl)}</span>`});
  lockNav();
  if(!S.cur||S.cur==='dash'){const first=NAV.querySelector('a:not(.lk)');if(first)go(first.dataset.g,true)}};
 </script>
